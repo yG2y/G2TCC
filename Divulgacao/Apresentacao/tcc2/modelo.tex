@@ -1,0 +1,685 @@
+% Apresentacao de defesa do TCC II -- modelo Beamer (16:9).
+% Os marcadores em maiusculas sao preenchidos por gerar_apresentacao.py; edite este arquivo
+% e gere apresentacao.tex, que nao deve ser editado manualmente.
+\documentclass[aspectratio=169,10pt,t]{beamer}
+
+\usepackage[brazil]{babel}
+\usepackage[sfdefault]{FiraSans}
+\usepackage{FiraMono}
+\usepackage{booktabs,colortbl,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\usepgfplotslibrary{statistics,groupplots}
+\pgfplotsset{compat=1.17}
+\usepackage[most]{tcolorbox}
+\usepackage[document]{ragged2e}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+
+% ---------- Paleta (verde do Spring sobre neutros de editor de codigo) ----------
+\definecolor{ink}{HTML}{1E2329}      % texto
+\definecolor{mute}{HTML}{6A737D}     % texto secundario
+\definecolor{brand}{HTML}{6DB33F}    % verde do Spring: barras, marcadores e preenchimentos
+\definecolor{acc}{HTML}{33771B}      % verde escuro: texto de destaque (contraste em fundo claro)
+\definecolor{serie}{HTML}{6DB33F}    % boxplots dos grupos pioneiro e principal
+\definecolor{ia}{HTML}{D9662B}       % grupo com IA
+\definecolor{semia}{HTML}{6A737D}    % grupo sem IA
+\definecolor{fundo}{HTML}{F3F5F4}    % cartoes
+\definecolor{escuro}{HTML}{1E2329}   % fundo da capa e do encerramento
+\definecolor{claro}{HTML}{B4BCC4}    % texto secundario em fundo escuro
+
+% ---------- Tema ----------
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=11mm,text margin right=11mm}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=acc}
+\setbeamertemplate{background}{\color{brand}\rule{\paperwidth}{1.1mm}}
+
+\newcommand{\kicker}{}
+\newcommand{\secao}[1]{\renewcommand{\kicker}{#1}}
+
+\setbeamertemplate{frametitle}{%
+  \vspace*{3.2mm}%
+  {\fontsize{7}{9}\selectfont\ttfamily\color{acc}//\ \kicker}\par\vspace{0.8mm}%
+  {\fontsize{14.5}{17.5}\selectfont\bfseries\color{ink}\insertframetitle}\par\vspace{-1mm}}
+
+\setbeamertemplate{footline}{%
+  \hspace*{11mm}{\fontsize{6.5}{8}\selectfont\color{mute}%
+  Evolução da Qualidade Estrutural de Projetos Spring Boot\hfill
+  {\ttfamily\insertframenumber/\inserttotalframenumber}}\hspace*{11mm}\vspace{3.2mm}}
+
+\setbeamertemplate{itemize item}{\color{brand}\rule[0.32ex]{1.3ex}{0.36ex}}
+\setbeamertemplate{itemize subitem}{\color{mute}--}
+\setlength{\leftmargini}{1.4em}
+\setbeamerfont{itemize/enumerate subbody}{size=\footnotesize}
+
+% ---------- Componentes ----------
+\newtcolorbox{destaque}[1][]{enhanced, frame hidden, colback=brand!11, arc=0pt, outer arc=0pt,
+  borderline west={2.6pt}{0pt}{brand}, left=3.4mm, right=3mm, top=1.8mm, bottom=1.8mm,
+  boxsep=0pt, fontupper=\fontsize{9}{11.6}\selectfont, before upper={\RaggedRight}, #1}
+\newtcolorbox{cartao}[1][]{enhanced, frame hidden, colback=fundo, arc=1.2mm,
+  left=3mm, right=3mm, top=2.4mm, bottom=2.4mm, boxsep=0pt, fontupper=\fontsize{8.5}{10.9}\selectfont, before upper={\RaggedRight}, #1}
+\newcommand{\rotulo}[1]{{\fontsize{7}{9}\selectfont\bfseries\color{acc}\MakeUppercase{#1}}}
+\newcommand{\numero}[2]{{\fontsize{24}{26}\selectfont\bfseries\color{acc}#1}\par\vspace{0.6mm}%
+  {\footnotesize\color{mute}#2}}
+\newcommand{\nota}[1]{{\fontsize{6.5}{8.5}\selectfont\color{mute}#1}}
+\newcommand{\cod}[1]{{\ttfamily\fontsize{7.4}{9}\selectfont #1}}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\cabecalho}[2]{{\ttfamily\color{acc}#1}\hspace{1.5mm}{\fontsize{9}{11}\selectfont\bfseries #2}\\[0.6mm]}
+
+\begin{document}
+
+% =====================================================================
+% 1. Capa
+% =====================================================================
+{
+\setbeamertemplate{footline}{}
+\setbeamertemplate{background}{}
+\setbeamercolor{background canvas}{bg=escuro}
+\begin{frame}[plain,c]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[brand] (current page.north west) rectangle ([xshift=4.5mm]current page.south west);
+\end{tikzpicture}
+\hspace*{6mm}\begin{minipage}{0.92\textwidth}
+{\fontsize{7.5}{10}\selectfont\ttfamily\color{brand}//\ Trabalho de Conclusão de Curso II · Engenharia de Software · PUC Minas}\par
+\vspace{6mm}
+{\fontsize{23}{28}\selectfont\bfseries\color{white} Evolução da Qualidade Estrutural\\ de Projetos \textcolor{brand}{Spring Boot}}\par
+\vspace{2.5mm}
+{\fontsize{14}{17}\selectfont\color{claro} uma análise longitudinal}\par
+\vspace{9mm}
+\begin{minipage}[t]{0.36\textwidth}
+{\fontsize{7}{9}\selectfont\bfseries\color{brand}\MakeUppercase{Autores}}\par\vspace{1mm}
+{\small\color{white} Gabriel Ferreira Amaral\\ Guilherme Augusto Jardim de Souza}\par\vspace{4mm}
+{\footnotesize\color{claro} Belo Horizonte, dezembro de 2026}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\textwidth}
+{\fontsize{7}{9}\selectfont\bfseries\color{brand}\MakeUppercase{Orientador do TCC II}}\par\vspace{1mm}
+{\small\color{white} Prof.\ Cleiton Silva Tavares}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}
+{\fontsize{7}{9}\selectfont\bfseries\color{brand}\MakeUppercase{Orientadores do TCC I}}\par\vspace{1mm}
+{\small\color{white} Danilo Maia\\ João Pedro Batisteli\\ Leonardo Vilela}\par
+{\fontsize{7}{9}\selectfont\color{claro} conteúdo}\par\vspace{1.2mm}
+{\small\color{white} Cleiton Tavares}\par
+{\fontsize{7}{9}\selectfont\color{claro} acadêmico}
+\end{minipage}
+\end{minipage}
+\end{frame}
+}
+
+% =====================================================================
+% 2-4. Introducao (contexto, problema e objetivos)
+% =====================================================================
+\secao{1 · Introdução}
+
+\begin{frame}{Quatro elementos situam o trabalho}
+\vspace{2mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.485\textwidth}
+\begin{cartao}
+\rotulo{Qualidade interna}\par\vspace{1mm}
+Propriedades estruturais do código-fonte, como modularidade, coesão e acoplamento, medidas por análise estática (ISO/IEC 25010).
+\end{cartao}
+\vspace{1mm}
+\begin{cartao}
+\rotulo{Spring Boot}\par\vspace{1mm}
+Versão 1.0 em abril de 2014: mais de uma década de histórico versionado em repositórios públicos do GitHub.
+\end{cartao}
+\column{0.485\textwidth}
+\begin{cartao}
+\rotulo{Métricas CK}\par\vspace{1mm}
+Indicadores clássicos por classe de acoplamento, complexidade, herança e coesão (Chidamber e Kemerer, 1994).
+\end{cartao}
+\vspace{1mm}
+\begin{cartao}
+\rotulo{Assistentes de IA}\par\vspace{1mm}
+O GitHub Copilot, aberto a todos em junho de 2022, passou a participar da codificação desses mesmos sistemas.
+\end{cartao}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Problema e questão de pesquisa}
+\vspace{4mm}
+\begin{cartao}[top=3.4mm,bottom=3.4mm]
+\rotulo{Problema}\par\vspace{1.5mm}
+{\normalsize Pouco se sabe sobre como a estrutura interna de projetos Spring Boot longevos se comportou ao longo do tempo.}
+\end{cartao}
+\vspace{3mm}
+\begin{destaque}[top=4mm,bottom=4mm]
+\rotulo{Questão de pesquisa}\par\vspace{2mm}
+{\fontsize{13}{16.5}\selectfont\bfseries Como a qualidade estrutural de projetos Spring Boot evoluiu ao longo dos anos?}
+\end{destaque}
+\end{frame}
+
+\begin{frame}{Objetivos}
+\vspace{1mm}
+\begin{destaque}[top=2.6mm,bottom=2.6mm]
+\rotulo{Objetivo geral}\par\vspace{1mm}
+{\normalsize Avaliar a evolução da qualidade estrutural de projetos Spring Boot por meio de métricas CK, comparando projetos com e sem evidências de uso de IA.}
+\end{destaque}
+\vspace{2.5mm}
+\rotulo{Objetivos específicos}\par\vspace{1.5mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.32\textwidth}
+\begin{cartao}[height=20mm]
+{\normalsize\bfseries\color{acc}(i)}\par\vspace{0.5mm}
+Mensurar a qualidade dos códigos de repositórios ao longo de diferentes eras.
+\end{cartao}
+\column{0.32\textwidth}
+\begin{cartao}[height=20mm]
+{\normalsize\bfseries\color{acc}(ii)}\par\vspace{0.5mm}
+Caracterizar a evolução desses repositórios em cada era.
+\end{cartao}
+\column{0.32\textwidth}
+\begin{cartao}[height=20mm]
+{\normalsize\bfseries\color{acc}(iii)}\par\vspace{0.5mm}
+Comparar repositórios com e sem evidências de uso de IA.
+\end{cartao}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% 5. Fundamentacao
+% =====================================================================
+\secao{2 · Fundamentação Teórica}
+
+\begin{frame}{Sete medidas descrevem a estrutura de cada classe}
+\vspace{1mm}
+{\fontsize{8.6}{10.8}\selectfont
+\begin{tabular}{@{}l@{\hspace{8mm}}l@{\hspace{8mm}}l@{}}
+\toprule
+\textbf{Métrica} & \textbf{Nome} & \textbf{Dimensão} \\
+\midrule
+\textbf{CBO} & \emph{Coupling Between Objects} & Acoplamento \\
+\textbf{RFC} & \emph{Response for a Class} & Resposta \\
+\textbf{WMC} & \emph{Weighted Methods per Class} & Complexidade \\
+\textbf{LOC/método} & Linhas de código por método & Tamanho de métodos \\
+\textbf{DIT} & \emph{Depth of Inheritance Tree} & Herança \\
+\textbf{NOC} & \emph{Number of Children} & Herança \\
+\textbf{LCOM*} & \emph{Lack of Cohesion in Methods} (normalizada) & Falta de coesão \\
+\bottomrule
+\end{tabular}}
+\par\vspace{1.5mm}
+\nota{Suíte CK (Chidamber e Kemerer, 1994); LOC/método é medida complementar.}
+\vspace{2mm}
+\begin{destaque}
+As métricas são sensíveis ao papel das classes e ao tamanho do sistema: uma variação descreve uma mudança estrutural, mas não prova sozinha melhoria nem piora.
+\end{destaque}
+\end{frame}
+
+% =====================================================================
+% 6. Trabalhos relacionados
+% =====================================================================
+\secao{3 · Trabalhos Relacionados}
+
+\begin{frame}{Dois estudos mais próximos deste trabalho}
+\vspace{2mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.485\textwidth}
+\begin{cartao}[height=44mm]
+{\normalsize\bfseries Aniche et al.\ (2016)}\par\vspace{2mm}
+\rotulo{O que fez}\par\vspace{0.8mm}
+Limiares de métricas por papel da classe em 120 projetos Spring MVC e 301 Android.\par\vspace{2.5mm}
+\rotulo{Diferença deste trabalho}\par\vspace{0.8mm}
+Acompanha os mesmos repositórios ao longo das eras, em vez de comparar projetos em um único instante.
+\end{cartao}
+\column{0.485\textwidth}
+\begin{cartao}[height=44mm]
+{\normalsize\bfseries Robbes et al.\ (2026)}\par\vspace{2mm}
+\rotulo{O que fez}\par\vspace{0.8mm}
+Vestígios de agentes de IA em 128.018 projetos do GitHub.\par\vspace{2.5mm}
+\rotulo{Diferença deste trabalho}\par\vspace{0.8mm}
+Relaciona os vestígios de IA às métricas estruturais do código.
+\end{cartao}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% 7-11. Metodo
+% =====================================================================
+\secao{4 · Materiais e Métodos}
+
+\begin{frame}{Estudo observacional e longitudinal em seis etapas}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,
+  etapa/.style={rectangle, rounded corners=1.2mm, fill=fundo, text width=35mm, align=left,
+    inner xsep=3mm, inner ysep=2.2mm, minimum height=16mm, anchor=north west,
+    font=\fontsize{7.6}{9.6}\selectfont},
+  seta/.style={-{Stealth[length=2.2mm]}, brand, line width=1.1pt}]
+  \node[etapa] (e1) at (0,0)    {\cabecalho{01}{Coleta}API de busca do GitHub, tópico \texttt{spring-boot}};
+  \node[etapa] (e2) at (48,0)   {\cabecalho{02}{Filtragem}Projetos criados entre 2009 e 2017 e com atividade recente (2022--2026)};
+  \node[etapa] (e3) at (96,0)   {\cabecalho{03}{Curadoria}Remoção de projetos didáticos, de brinquedo, sem \emph{build} ou sem testes};
+  \node[etapa] (e4) at (96,-21) {\cabecalho{04}{Extração CK}Uma versão do código por era, medida com sete métricas};
+  \node[etapa] (e5) at (48,-21) {\cabecalho{05}{Detecção de IA}Vestígios de agentes em arquivos e \emph{commits} de cada versão};
+  \node[etapa] (e6) at (0,-21)  {\cabecalho{06}{Análise}Estatística descritiva por era, por grupo e com e sem IA};
+  \draw[seta] (e1.east) -- (e1.east -| e2.west);
+  \draw[seta] (e1.east -| e2.east) -- (e1.east -| e3.west);
+  \draw[seta] (e3.south) -- (e4.north);
+  \draw[seta] (e6.east -| e4.west) -- (e6.east -| e5.east);
+  \draw[seta] (e6.east -| e5.west) -- (e6.east);
+\end{tikzpicture}
+\par\vspace{1mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.32\textwidth}
+\begin{cartao}[borderline west={2.6pt}{0pt}{brand},top=1.6mm,bottom=1.6mm]\textbf{Observacional:} repositórios analisados como existem.\end{cartao}
+\column{0.32\textwidth}
+\begin{cartao}[borderline west={2.6pt}{0pt}{brand},top=1.6mm,bottom=1.6mm]\textbf{Longitudinal:} os mesmos repositórios em vários períodos.\end{cartao}
+\column{0.32\textwidth}
+\begin{cartao}[borderline west={2.6pt}{0pt}{brand},top=1.6mm,bottom=1.6mm]\textbf{Descritivo:} sem testes de hipótese nem atribuição de causa.\end{cartao}
+\end{columns}
+\end{frame}
+
+\begin{frame}{De 95.894 repositórios coletados a 537 analisados}
+\vspace{0.5mm}
+\centering
+{\fontsize{7.8}{9.5}\selectfont
+\begin{tabular}{@{}lll@{\hspace{10mm}}rr@{}}
+\toprule
+\textbf{Id.} & \textbf{Etapa} & \textbf{Critério} & \textbf{Removidos} & \textbf{Restaram} \\
+\midrule
+-- & Coleta & Tópico \texttt{spring-boot} no GitHub & -- & \textbf{95.894} \\
+CI1 & Filtragem & Linguagem principal Java & 23.298 & 72.596 \\
+CE1 & Filtragem & \emph{Fork} ou espelho de outro repositório & 1.089 & 71.507 \\
+CE2 & Filtragem & Arquivado ou desabilitado & 1.607 & 69.900 \\
+CI3 & Filtragem & Envio de código a partir de 1º de janeiro de 2022 & 16.615 & 53.285 \\
+CE3 & Filtragem & \emph{Template}, vazio ou lista de exercícios & 866 & 52.419 \\
+CI2 & Filtragem & Criado até 31 de dezembro de 2017 & 51.634 & \textbf{785} \\
+\rowcolor{brand!14} -- & Curadoria & Quatro regras atendidas ao mesmo tempo & 151 & \textbf{634} \\
+\rowcolor{brand!14} CI6 & Extração CK & Medição válida em todas as eras do grupo & 97 & \textbf{537} \\
+\bottomrule
+\end{tabular}}
+\par\vspace{2mm}
+\nota{Na filtragem, cada repositório é contado no primeiro critério que não atendeu, na ordem das linhas. Repositórios removidos não são substituídos, e não há filtro por número de estrelas.}
+\end{frame}
+
+\begin{frame}{Quatro eras e dois grupos de repositórios}
+\vspace{2mm}
+\centering
+\begin{tikzpicture}[x=0.765cm,y=1cm,font=\fontsize{7.2}{8.8}\selectfont]
+  \foreach \a/\b/\nome/\periodo/\motivo/\tom in {
+      0/5/E1/2009--2013/{Antes do\\ Spring Boot 1.0}/30,
+      5/9/E2/2014--2017/{Linha 1.x\\ do Spring Boot}/52,
+      9/13/E3/2018--2021/{A partir do\\ Spring Boot 2.0}/76,
+      13/17.83/E4/2022--out.\ 2026/{GitHub Copilot\\ aberto a todos}/100} {
+    \fill[brand!\tom] (\a,0) rectangle (\b,1.2);
+    \node[text=ink,font=\fontsize{11}{12}\selectfont\bfseries] at ({(\a+\b)/2},0.78) {\nome};
+    \node[text=ink,font=\fontsize{7}{8.5}\selectfont\ttfamily] at ({(\a+\b)/2},0.3) {\periodo};
+    \node[text=ink,anchor=north,align=center] at ({(\a+\b)/2},-0.08) {\motivo};
+  }
+  \foreach \x in {5,9,13} \draw[white,line width=1.2pt] (\x,0) -- (\x,1.2);
+  \fill[fundo] (0,-1.85) rectangle (17.83,-1.32);
+  \node[anchor=west,text=ink] at (0.15,-1.585) {\textbf{Grupo pioneiro} · 20 repositórios criados de 2009 a 2013 · medido em E1, E2, E3 e E4};
+  \fill[fundo] (5,-2.6) rectangle (17.83,-2.07);
+  \node[anchor=west,text=ink] at (5.15,-2.335) {\textbf{Grupo principal} · 517 criados de 2014 a 2017 · medido em E2, E3 e E4};
+\end{tikzpicture}
+\vspace{1.5mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.485\textwidth}
+\begin{cartao}
+\rotulo{Snapshot em E1, E2 e E3}\par\vspace{1mm}
+Último \emph{commit} da \emph{branch} principal com data dentro da era.
+\end{cartao}
+\column{0.485\textwidth}
+\begin{cartao}
+\rotulo{Snapshot em E4}\par\vspace{1mm}
+Estado da \emph{branch} principal registrado em outubro de 2026.
+\end{cartao}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Medição, detecção de IA e análise}
+\vspace{1.5mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.32\textwidth}
+\begin{cartao}[height=40mm]
+\rotulo{Extração CK}\par\vspace{1.5mm}
+Métricas extraídas de cada \emph{snapshot}:\par\vspace{1.2mm}
+{\bfseries CBO · RFC · WMC\\ DIT · NOC · LCOM*\\ LOC/método}\par\vspace{1.5mm}
+Tamanho do código: arquivos Java e linhas de código (LOC).
+\end{cartao}
+\column{0.32\textwidth}
+\begin{cartao}[height=40mm]
+\rotulo{Detecção de IA}\par\vspace{1.5mm}
+Vestígios descritos por Robbes et al.\ (2026):
+\begin{itemize}\setlength{\itemsep}{0.3mm}\footnotesize
+  \item arquivos de configuração de agentes;
+  \item entradas no \cod{.gitignore};
+  \item contas de agentes autoras de \emph{commits};
+  \item marcas \cod{Co-authored-by}.
+\end{itemize}
+\end{cartao}
+\column{0.32\textwidth}
+\begin{cartao}[height=40mm]
+\rotulo{Análise}\par\vspace{1.5mm}
+Mínimo, média, mediana e máximo entre os repositórios, cada um com o mesmo peso.\par\vspace{1.5mm}
+Evolução descrita pela diferença entre eras nos mesmos repositórios.
+\end{cartao}
+\end{columns}
+\vspace{1.5mm}
+\begin{destaque}
+Repositórios com ao menos um vestígio em E4 formam o grupo \textbf{com IA}; os demais, o grupo \textbf{sem IA}. A ausência de vestígio não comprova que a IA não foi usada.
+\end{destaque}
+\end{frame}
+
+% =====================================================================
+% 12-22. Resultados
+% =====================================================================
+\secao{5 · Resultados · Caracterização}
+
+\begin{frame}{537 repositórios medidos em 1.631 \emph{snapshots}}
+\vspace{2mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.235\textwidth}\begin{cartao}[height=21mm]\numero{537}{repositórios analisados}\end{cartao}
+\column{0.235\textwidth}\begin{cartao}[height=21mm]\numero{1.631}{\emph{snapshots} medidos}\end{cartao}
+\column{0.235\textwidth}\begin{cartao}[height=21mm]\numero{88}{com vestígios de IA em E4}\end{cartao}
+\column{0.235\textwidth}\begin{cartao}[height=21mm]\numero{449}{sem vestígios de IA em E4}\end{cartao}
+\end{columns}
+\vspace{3mm}
+{\fontsize{7.8}{9.6}\selectfont\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lllrrrrr@{}}
+\toprule
+\textbf{Grupo} & \textbf{Criação} & \textbf{Eras medidas} & \textbf{Repositórios} & \textbf{\emph{Snapshots}} & \textbf{E4 igual a E3} & \textbf{Com IA} & \textbf{Sem IA} \\
+\midrule
+Pioneiro & 2009 a 2013 & E1, E2, E3 e E4 & 20 & 80 & 2 & 9 & 11 \\
+Principal & 2014 a 2017 & E2, E3 e E4 & 517 & 1.551 & 148 & 79 & 438 \\
+\midrule
+\textbf{Total} & & & \textbf{537} & \textbf{1.631} & \textbf{150} & \textbf{88} & \textbf{449} \\
+\bottomrule
+\end{tabular}}
+\par\vspace{1.5mm}
+\nota{E4 igual a E3: repositório cuja \emph{branch} principal não recebeu \emph{commits} a partir de 2022.}
+\end{frame}
+
+\secao{5 · Resultados · Evolução por grupo}
+
+\begin{frame}{Pioneiro: acoplamento e resposta cresceram a cada era}
+\vspace{1mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.63\textwidth}
+{\fontsize{7.8}{9.6}\selectfont\setlength{\tabcolsep}{3.4pt}
+%%TAB_PIONEIRO%%
+}
+\par\vspace{1mm}
+\nota{\textit{n} = 20 repositórios, os mesmos nas quatro eras.}
+\column{0.33\textwidth}
+\begin{destaque}
+\textbf{CBO:} +0,476, +0,230 e +0,191 entre eras consecutivas.\par\vspace{1.2mm}
+\textbf{RFC:} +0,722, +0,686 e +0,962.
+\end{destaque}
+\vspace{0.5mm}
+\begin{cartao}
+A média do \textbf{WMC} recuou, quase toda a queda entre E3 e E4 (−0,719). \textbf{LCOM*} recuou e a herança (DIT e NOC) variou pouco.
+\end{cartao}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Principal: mesma direção, com variações menores}
+\vspace{1mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.57\textwidth}
+{\fontsize{7.8}{9.6}\selectfont\setlength{\tabcolsep}{4pt}
+%%TAB_PRINCIPAL%%
+}
+\par\vspace{1mm}
+\nota{\textit{n} = 517 repositórios, os mesmos nas três eras.}
+\column{0.39\textwidth}
+\begin{destaque}
+\textbf{CBO:} +0,187 e +0,067 entre eras consecutivas.\par\vspace{1.2mm}
+\textbf{RFC:} +0,571 e +0,329.
+\end{destaque}
+\vspace{0.5mm}
+\begin{cartao}
+\textbf{WMC} praticamente estável: a média recuou e a mediana subiu (de 4,786 para 4,910). \textbf{LCOM*} e herança variaram pouco.
+\end{cartao}
+\end{columns}
+\end{frame}
+
+\begin{frame}{O código cresceu em todas as eras}
+\vspace{1mm}
+\centering
+{\fontsize{8.4}{10.2}\selectfont
+%%TAB_PORTE%%
+}
+\vspace{3mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.485\textwidth}
+\begin{cartao}
+\rotulo{Média muito acima da mediana}\par\vspace{1mm}
+Poucos repositórios muito grandes, com mais de 2 milhões de LOC, elevam a média do tamanho.
+\end{cartao}
+\column{0.485\textwidth}
+\begin{destaque}
+À medida que os projetos cresceram, CBO e RFC aumentaram, sem aumento médio de WMC nem de LCOM*.
+\end{destaque}
+\end{columns}
+\end{frame}
+
+\secao{5 · Resultados · Com e sem IA}
+
+\begin{frame}{Em E4, projetos com IA são mais acoplados e complexos}
+\vspace{1mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.55\textwidth}
+{\fontsize{8.2}{10}\selectfont
+%%TAB_IA_E4%%
+}
+\par\vspace{1mm}
+\nota{Era E4 · com IA: \textit{n} = 88 · sem IA: \textit{n} = 449}
+\column{0.41\textwidth}
+\rotulo{Vestígios nos 88 repositórios}\par\vspace{1.5mm}
+{\footnotesize
+\begin{tabular}{@{}lr@{}}
+Coautoria em \emph{commits} & \textbf{%%N_COAUTORIA%%} \\
+Arquivo de configuração de agente & \textbf{%%N_ARQUIVO%%} \\
+Entrada no \cod{.gitignore} & \textbf{%%N_GITIGNORE%%} \\
+Conta de agente autora de \emph{commit} & \textbf{%%N_AUTOR%%} \\
+\end{tabular}}
+\par\vspace{1mm}
+\nota{Um repositório pode ter mais de um tipo. Nenhum vestígio em E1, E2 e E3.}
+\vspace{2mm}
+\begin{cartao}
+Coesão (LCOM*) e herança (DIT e NOC) ficaram próximas nos dois grupos.
+\end{cartao}
+\end{columns}
+\end{frame}
+
+\begin{frame}{A diferença entre os grupos se formou antes de E4}
+\vspace{0.5mm}
+\begin{columns}[c,totalwidth=\textwidth]
+\column{0.37\textwidth}
+\centering
+%%LINHAS_CBO%%
+\par\vspace{-1mm}
+{\fontsize{7}{9}\selectfont\textcolor{ia}{\rule{2.2mm}{2.2mm}}\ Com IA\hspace{4mm}\textcolor{semia}{\rule{2.2mm}{2.2mm}}\ Sem IA}
+\column{0.60\textwidth}
+{\fontsize{7.4}{9}\selectfont\setlength{\tabcolsep}{4pt}
+%%TAB_TRAJETORIA_IA%%
+}
+\end{columns}
+\vspace{1.5mm}
+\begin{destaque}
+De E2 para E3, quando nenhum repositório tinha vestígios de IA, o grupo com IA já havia se tornado mais acoplado. Os 150 repositórios sem \emph{commits} desde 2022 estão todos no grupo sem IA.
+\end{destaque}
+\end{frame}
+
+\begin{frame}{Os projetos com IA também são maiores}
+\vspace{1mm}
+\centering
+{\fontsize{8.4}{10.2}\selectfont
+%%TAB_PORTE_IA%%
+}
+\par\vspace{1mm}
+\nota{E1 medida apenas nos repositórios criados até 2013 (9 com IA e 11 sem IA).}
+\vspace{2.5mm}
+\begin{destaque}
+Métricas orientadas a objetos são sensíveis ao tamanho do sistema (El Emam et al., 2001), e o estudo não controla tamanho, domínio nem equipe. As diferenças \textbf{descrevem o perfil} dos projetos que registraram o uso de IA e \textbf{não permitem afirmar que a IA as tenha causado}.
+\end{destaque}
+\end{frame}
+
+\secao{5 · Resultados · Sumarização}
+
+\begin{frame}{Respostas aos objetivos}
+\vspace{1mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.32\textwidth}
+\begin{cartao}[height=33mm]
+{\normalsize\bfseries\color{acc}(i)} \rotulo{Mensurar}\par\vspace{1.2mm}
+Sete métricas medidas nos 537 repositórios em todas as eras de cada grupo.\par\vspace{1mm}
+CBO médio: 4,769 → 5,666 (pioneiro) e 5,434 → 5,688 (principal).
+\end{cartao}
+\column{0.32\textwidth}
+\begin{cartao}[height=33mm]
+{\normalsize\bfseries\color{acc}(ii)} \rotulo{Caracterizar a evolução}\par\vspace{1.2mm}
+CBO e RFC cresceram em todas as comparações entre eras; WMC e LCOM* não aumentaram na média.\par\vspace{1mm}
+A evolução acompanhou o crescimento do código.
+\end{cartao}
+\column{0.32\textwidth}
+\begin{cartao}[height=33mm]
+{\normalsize\bfseries\color{acc}(iii)} \rotulo{Comparar com e sem IA}\par\vspace{1.2mm}
+Em E4, médias maiores de CBO, RFC e WMC nos 88 com IA, em bases de código maiores e que já eram mais acopladas em E3.
+\end{cartao}
+\end{columns}
+\vspace{1.5mm}
+\begin{destaque}
+\rotulo{Objetivo geral}\par\vspace{0.8mm}
+Acoplamento e resposta por classe cresceram junto ao tamanho do código, sem aumento médio da complexidade nem da falta de coesão. Projetos com IA mostraram mais acoplamento e complexidade, sem que se possa atribuir essa diferença à IA.
+\end{destaque}
+\end{frame}
+
+% =====================================================================
+% 23. Ameacas
+% =====================================================================
+\secao{6 · Ameaças à Validade}
+
+\begin{frame}{Ameaças à validade e como foram tratadas}
+\vspace{1mm}
+{\fontsize{8}{10.2}\selectfont
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}@{}}
+\toprule
+\textbf{Validade} & \textbf{Ameaça} & \textbf{Mitigação} \\
+\midrule
+\textbf{Construto} & O CK não resolve dependências externas; o detector só captura vestígios explícitos de IA & Mesma versão do extrator em todos os \emph{snapshots}; ausência de vestígio não é lida como ausência de uso \\
+\textbf{Interna} & Tamanho, refatorações e equipe mudam junto com as métricas & Comparações nos mesmos repositórios; tamanho reportado; nenhuma causa atribuída à IA \\
+\textbf{Externa} & Seleção por tópico, Java e atividade desde 2022 favorece projetos longevos; grupo pioneiro pequeno (\textit{n} = 20) & Grupos analisados separadamente; conclusões limitadas ao conjunto observado \\
+\textbf{Conclusão} & Estatística apenas descritiva; medições repetidas não são amostras independentes & Sem testes de hipótese; mesmo peso por repositório; mínimo, média, mediana e máximo \\
+\bottomrule
+\end{tabular}}
+\par\vspace{1.5mm}
+\nota{Classificação de Wohlin et al.\ (2012).}
+\end{frame}
+
+% =====================================================================
+% 24-25. Conclusao
+% =====================================================================
+\secao{7 · Conclusão}
+
+\begin{frame}{Conclusão e trabalhos futuros}
+\vspace{1mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.56\textwidth}
+\rotulo{O que os resultados mostram}
+\begin{itemize}\setlength{\itemsep}{2.2mm}
+  \item Nos mesmos repositórios, o \textbf{acoplamento cresceu a cada era}: CBO médio de 4,769 para 5,666 no grupo pioneiro e de 5,434 para 5,688 no principal.
+  \item Complexidade e falta de coesão \textbf{não aumentaram na média}, e a herança permaneceu estável.
+  \item Em E4, os 88 projetos com IA tinham CBO médio maior (6,116 contra 5,603), mas em bases de código maiores e já mais acopladas na era anterior: \textbf{sem atribuição causal}.
+\end{itemize}
+\column{0.40\textwidth}
+\begin{cartao}
+\rotulo{Trabalhos futuros}\par\vspace{1.2mm}
+\begin{itemize}\setlength{\itemsep}{1.5mm}\footnotesize
+  \item Controlar tamanho, domínio e equipe nas comparações entre projetos com e sem IA.
+  \item Investigar a assistência por IA no nível de método e de \emph{pull request}.
+  \item Ampliar o grupo pioneiro com outras fontes de descoberta.
+\end{itemize}
+\end{cartao}
+\end{columns}
+\end{frame}
+
+{
+\setbeamertemplate{footline}{}
+\setbeamertemplate{background}{}
+\setbeamercolor{background canvas}{bg=escuro}
+\begin{frame}[plain,c]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[brand] (current page.north west) rectangle ([xshift=4.5mm]current page.south west);
+\end{tikzpicture}
+\hspace*{6mm}\begin{minipage}{0.92\textwidth}
+{\fontsize{25}{30}\selectfont\bfseries\color{white} Obrigado}\par
+\vspace{9mm}
+{\fontsize{7.5}{10}\selectfont\ttfamily\color{brand}//\ Pacote de replicação}\par\vspace{1.5mm}
+{\footnotesize\ttfamily\color{white} github.com/ICEI-PUC-Minas-PPLES-TI/\\plf-es-2026-1-tcci-3585100-pes-gabriel-ferreira-e-guilherme-souza}\par
+\vspace{9mm}
+{\footnotesize\color{claro} Gabriel Ferreira Amaral · Guilherme Augusto Jardim de Souza\\ Orientador: Prof.\ Cleiton Silva Tavares}
+\end{minipage}
+\end{frame}
+}
+
+% =====================================================================
+% Slides de apoio (para perguntas da banca; nao entram na contagem)
+% =====================================================================
+\newcounter{ultimoslide}\setcounter{ultimoslide}{\value{framenumber}}
+\setbeamertemplate{footline}{%
+  \hspace*{11mm}{\fontsize{6.5}{8}\selectfont\color{mute}%
+  Evolução da Qualidade Estrutural de Projetos Spring Boot\hfill {\ttfamily apoio}}\hspace*{11mm}\vspace{3.2mm}}
+
+\secao{Apoio · Materiais e Métodos}
+
+\begin{frame}{Curadoria: quatro regras atendidas ao mesmo tempo}
+\vspace{0.5mm}
+{\footnotesize Remove repositórios que não aparentam ser projetos de engenharia de \emph{software} (ideia de Munaiah et al., 2017; regras próprias deste trabalho).}
+\par\vspace{2mm}
+{\fontsize{8}{10}\selectfont
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.53\textwidth}r@{}}
+\toprule
+\textbf{Id.} & \textbf{Regra} & \textbf{Como é verificada} & \textbf{Atendem} \\
+\midrule
+CE4 & Finalidade não didática & Nome, descrição e tópicos sem termos de cursos e exercícios (\cod{course}, \cod{tutorial}, \cod{aula}...) & 765 \\
+CE5 & Não ser projeto de brinquedo & Sem \cod{playground}, \cod{sandbox}, \cod{toy}...; \cod{demo}, \cod{sample} e \cod{example} não excluem & 768 \\
+CI4 & Arquivo de \emph{build} & \cod{pom.xml}, \cod{build.gradle} ou \cod{build.gradle.kts} & 779 \\
+CI5 & Testes automatizados & Diretório \cod{src/test} ou classes \cod{*Test.java} / \cod{*Tests.java} & 669 \\
+\bottomrule
+\end{tabular}}
+\vspace{2.5mm}
+\begin{destaque}
+Dos 785 repositórios, \textbf{634 atenderam às quatro regras} e foram aprovados. A coluna ``Atendem'' conta cada regra isoladamente; por isso, nenhuma delas coincide com 634.
+\end{destaque}
+\end{frame}
+
+\secao{Apoio · Resultados · Evolução por grupo}
+
+\begin{frame}{Grupo pioneiro: distribuição das métricas por era}
+\vspace{-1.5mm}
+\centering
+%%BOX_PIONEIRO%%
+\par\vspace{-0.5mm}
+\nota{Caixa: do primeiro ao terceiro quartil · linha: mediana · ponto: média · \textit{n} = 20}
+\end{frame}
+
+\secao{Apoio · Resultados · Evolução por grupo}
+
+\begin{frame}{Grupo principal: distribuição das métricas por era}
+\vspace{-1.5mm}
+\centering
+%%BOX_PRINCIPAL%%
+\par\vspace{-0.5mm}
+\nota{Caixa: do primeiro ao terceiro quartil · linha: mediana · ponto: média · \textit{n} = 517}
+\end{frame}
+
+\secao{Apoio · Resultados · Com e sem IA}
+
+\begin{frame}{Com IA e sem IA: distribuição por era}
+\vspace{-1mm}
+\centering
+%%BOX_IA%%
+\par\vspace{0.5mm}
+{\fontsize{7}{9}\selectfont
+\textcolor{ia}{\rule{2.2mm}{2.2mm}}\ Com IA (\textit{n} = 88)\hspace{5mm}\textcolor{semia!60}{\rule{2.2mm}{2.2mm}}\ Sem IA (\textit{n} = 449)}
+\par\vspace{0.8mm}
+\nota{Em E1, apenas os repositórios criados até 2013 (9 com IA e 11 sem IA). Caixa: quartis · linha: mediana · ponto: média.}
+\end{frame}
+
+\setcounter{framenumber}{\value{ultimoslide}}
+
+\end{document}
